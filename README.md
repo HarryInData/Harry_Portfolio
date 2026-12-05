@@ -21,6 +21,17 @@ Set a unique `ADMIN_PASSWORD` in `.env.local` and restart before signing in. Adm
 
 The desktop opens on a generated Big Sur-inspired blue-hour wallpaper. Use the play control in the menu bar to switch to the supplied animated wallpaper; the eight-item dock uses custom macOS-style icons.
 
+## Verify changes before publishing
+
+Run the existing checks from the repository root:
+
+```bash
+npm run lint
+npm run build
+```
+
+After a successful build, run `npm start` and open the desktop and `/admin` in a browser. Check that the desktop apps open, the resume link works, and unauthenticated visitors cannot modify portfolio content. Test uploads only on a local writable instance using non-sensitive sample files. Back up `data/content.json` and `public/uploads/` before changing storage or deploying to a new host; do not commit credentials from `.env.local`.
+
 ## Notes
 
 File uploads work on a server with a writable disk. On serverless hosts (Vercel) use object storage or keep the JSON + files in git after you add them locally.
