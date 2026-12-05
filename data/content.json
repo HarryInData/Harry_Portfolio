@@ -1,17 +1,17 @@
 {
   "profile": {
     "name": "Hari Kishan Singh",
-    "headline": "Data Analyst · Python · Data Science Enthusiast · BCA Student",
+    "headline": "AI/ML Engineer Intern · Applied AI · Generative AI · Python",
     "location": "Delhi, India",
-    "about": "Aspiring Data Analyst and Data Science enthusiast with a strong foundation in Python, data analysis, and machine learning. Currently pursuing a BCA at IMS Ghaziabad while building hands-on expertise through real-world projects, hackathons, and job simulations. I turn raw data into dashboards, models, and stories that help people decide.",
+    "about": "BCA student building Python machine learning and applied-AI projects with scikit-learn, embedding-based retrieval, Groq and Gemini, alongside full-stack products in React, Flask and Next.js. Seeking AI/ML, Applied AI, Generative AI or Python engineering internships.",
     "avatar": "/avatar.png",
-    "email": "",
+    "email": "harikishan4763@gmail.com",
     "instagram": "https://instagram.com/harry_build.py",
     "linkedin": "https://www.linkedin.com/in/hari-kishan-singh-720540397",
     "github": "https://github.com/HarryInData",
-    "education": "BCA, Computer Engineering · IMS Ghaziabad (University Courses Campus) · 2025–2028"
+    "education": "BCA · Institute of Management Studies, Ghaziabad · 2025–2028 (expected)"
   },
-  "resumeUrl": null,
+  "resumeUrl": "/Hari_Kishan_Singh_Resume.pdf",
   "projects": [
     {
       "id": "teamfit",
@@ -137,19 +137,125 @@
       "featured": false
     },
     {
-      "id": "patient",
-      "title": "Patient Case Tracking AI",
-      "description": "AI system for tracking patient cases.",
-      "stack": ["Python"],
-      "github": "https://github.com/HarryInData/AI_system_Patient_case_tacking",
-      "featured": false
-    },
-    {
       "id": "student",
       "title": "Student Analysis",
       "description": "Basic student behaviour analysis from marks and grades.",
       "stack": ["HTML", "Data Analysis"],
       "github": "https://github.com/HarryInData/Student_Ananlysis",
+      "featured": false
+    },
+    {
+      "id": "medikiosk",
+      "title": "MediKiosk",
+      "description": "In-progress AI clinical intake system with a patient kiosk, doctor dashboard and FastAPI backend. Not a medical device.",
+      "stack": ["Python", "FastAPI", "React"],
+      "github": "https://github.com/HarryInData/AI_system_Patient_case_tacking",
+      "featured": true
+    },
+    {
+      "id": "hari-os",
+      "title": "HariOS Portfolio",
+      "description": "Desktop-style portfolio built with Next.js, with projects, skills and a downloadable résumé.",
+      "stack": ["Next.js", "TypeScript"],
+      "github": "https://github.com/HarryInData/Harry_Portfolio",
+      "demo": "https://harikishan-portfolio.vercel.app",
+      "featured": false
+    },
+    {
+      "id": "ghost-os",
+      "title": "Ghost OS",
+      "description": "Browser-based desktop interface built with Vite and TypeScript.",
+      "stack": ["TypeScript", "Vite"],
+      "github": "https://github.com/HarryInData/Ghost_OS",
+      "featured": false
+    },
+    {
+      "id": "mr-decorative",
+      "title": "MR Decorative",
+      "description": "Next.js website for a decorative design project.",
+      "stack": ["Next.js", "TypeScript"],
+      "github": "https://github.com/HarryInData/MR-DECORATIVE",
+      "featured": false
+    },
+    {
+      "id": "web-design",
+      "title": "Web Design",
+      "description": "Static HTML, CSS and JavaScript web design project.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "github": "https://github.com/HarryInData/web_design",
+      "featured": false
+    },
+    {
+      "id": "ai-jokes",
+      "title": "AI Jokes Generator",
+      "description": "Collection of beginner Python and HTML experiments, including a jokes generator.",
+      "stack": ["Python", "HTML"],
+      "github": "https://github.com/HarryInData/AiJokes_Genrater",
+      "featured": false
+    },
+    {
+      "id": "demo-test",
+      "title": "Demo Test",
+      "description": "Small Python test repository.",
+      "stack": ["Python"],
+      "github": "https://github.com/HarryInData/demo-test",
+      "featured": false
+    },
+    {
+      "id": "teamfit-dashboard",
+      "title": "TeamFit AI Dashboard",
+      "description": "Static HTML, CSS and JavaScript dashboard prototype for TeamFit.",
+      "stack": ["HTML", "CSS", "JavaScript"],
+      "github": "https://github.com/HarryInData/teamfit_ai_dashboard",
+      "featured": false
+    },
+    {
+      "id": "ims-noida",
+      "title": "IMS Noida",
+      "description": "Frontend and Python backend experiment. The repository includes generated dependencies and needs cleanup before deployment.",
+      "stack": ["Python", "JavaScript"],
+      "github": "https://github.com/HarryInData/ims-noida",
+      "featured": false
+    },
+    {
+      "id": "harry",
+      "title": "Harry",
+      "description": "Collection of HTML and Python experiments.",
+      "stack": ["HTML", "Python"],
+      "github": "https://github.com/HarryInData/Harry",
+      "demo": "https://harry-gamma.vercel.app",
+      "featured": false
+    },
+    {
+      "id": "github-profile",
+      "title": "GitHub Profile",
+      "description": "Profile README and assets for HarryInData.",
+      "stack": ["GitHub", "Markdown"],
+      "github": "https://github.com/HarryInData/HarryInData",
+      "featured": false
+    },
+    {
+      "id": "profile-trophy",
+      "title": "GitHub Profile Trophy (Fork)",
+      "description": "Fork of the open-source GitHub profile trophy project; not an original portfolio app.",
+      "stack": ["TypeScript", "Fork"],
+      "github": "https://github.com/HarryInData/github-profile-trophy",
+      "featured": false
+    },
+    {
+      "id": "insight-ai",
+      "title": "InsightAi",
+      "description": "README-only repository; no runnable application is present.",
+      "stack": ["README"],
+      "github": "https://github.com/HarryInData/InsightAi",
+      "featured": false
+    },
+    {
+      "id": "demo-game",
+      "title": "Demo Game",
+      "description": "Empty repository; application code has not been added yet.",
+      "stack": ["Placeholder"],
+      "github": "https://github.com/HarryInData/demo_game",
       "featured": false
     }
   ],
