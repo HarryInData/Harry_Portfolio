@@ -66,24 +66,38 @@ export async function DELETE(req: Request) {
   if (!(await isAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const { id, kind } = (await req.json()) as { id?: string; kind?: Kind };
+
+  const body: unknown = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid delete request" }, { status: 400 });
+  }
+
+  const { id, kind } = body as { id?: unknown; kind?: unknown };
+  if (typeof kind !== "string" || !KINDS.includes(kind as Kind)) {
+    return NextResponse.json({ error: "Invalid upload kind" }, { status: 400 });
+  }
+  if (kind !== "resume" && (typeof id !== "string" || !id.trim())) {
+    return NextResponse.json({ error: "A file id is required" }, { status: 400 });
+  }
+
+  const uploadKind = kind as Kind;
   const content = await readContent();
 
   const removeFile = async (src?: string | null) => {
-    if (!src || !KINDS.includes(kind!) || !src.startsWith(`/uploads/${kind}/`)
-      || !/^[\w-][\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
+    if (!src || !src.startsWith(`/uploads/${uploadKind}/`)
+      || !/^[\\w-][\\w.-]*$/.test(src.slice(`/uploads/${uploadKind}/`.length))) return;
     const full = path.join(process.cwd(), "public", src);
     await fs.unlink(full).catch(() => undefined);
   };
 
-  if (kind === "resume") {
+  if (uploadKind === "resume") {
     await removeFile(content.resumeUrl);
     content.resumeUrl = null;
-  } else if (kind === "gallery") {
+  } else if (uploadKind === "gallery") {
     const item = content.gallery.find((g) => g.id === id);
     await removeFile(item?.src);
     content.gallery = content.gallery.filter((g) => g.id !== id);
-  } else if (kind === "music") {
+  } else {
     const item = content.music.find((t) => t.id === id);
     await removeFile(item?.src);
     content.music = content.music.filter((t) => t.id !== id);
