@@ -66,12 +66,25 @@ export async function DELETE(req: Request) {
   if (!(await isAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const { id, kind } = (await req.json()) as { id?: string; kind?: Kind };
+
+  const body: unknown = await req.json().catch(() => null);
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return NextResponse.json({ error: "Invalid delete request" }, { status: 400 });
+  }
+
+  const { id, kind } = body as { id?: unknown; kind?: unknown };
+  if (typeof kind !== "string" || !KINDS.includes(kind as Kind)) {
+    return NextResponse.json({ error: "Invalid upload kind" }, { status: 400 });
+  }
+  if (kind !== "resume" && (typeof id !== "string" || !id.trim() || id.length > 80)) {
+    return NextResponse.json({ error: "Invalid upload ID" }, { status: 400 });
+  }
+
   const content = await readContent();
 
   const removeFile = async (src?: string | null) => {
-    if (!src || !KINDS.includes(kind!) || !src.startsWith(`/uploads/${kind}/`)
-      || !/^[\w-][\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
+    if (!src || !KINDS.includes(kind as Kind) || !src.startsWith(`/uploads/${kind}/`)
+      || !/^[\\w-][\\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
     const full = path.join(process.cwd(), "public", src);
     await fs.unlink(full).catch(() => undefined);
   };
