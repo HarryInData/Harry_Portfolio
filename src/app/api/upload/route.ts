@@ -84,7 +84,7 @@ export async function DELETE(req: Request) {
 
   const removeFile = async (src?: string | null) => {
     if (!src || !KINDS.includes(kind as Kind) || !src.startsWith(`/uploads/${kind}/`)
-      || !/^[\\w-][\\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
+      || !/^[\w-][\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
     const full = path.join(process.cwd(), "public", src);
     await fs.unlink(full).catch(() => undefined);
   };
