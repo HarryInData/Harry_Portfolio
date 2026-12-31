@@ -7,13 +7,23 @@ type WallpaperMode = "coast" | "video";
 export function Wallpaper() {
   const video = useRef<HTMLVideoElement>(null);
   const modeRef = useRef<WallpaperMode>("coast");
+  const motionOverride = useRef(false);
   const [mode, setMode] = useState<WallpaperMode>("coast");
   const [playing, setPlaying] = useState(false);
 
   const syncPlayback = useCallback(() => {
     const player = video.current;
     if (!player) return;
-    if (modeRef.current === "video" && !document.hidden) {
+
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    if (
+      modeRef.current === "video" &&
+      !document.hidden &&
+      (!prefersReducedMotion || motionOverride.current)
+    ) {
       void player.play().catch(() => {
         modeRef.current = "coast";
         setMode("coast");
@@ -25,15 +35,23 @@ export function Wallpaper() {
 
   useEffect(() => {
     const player = video.current;
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
+
     document.addEventListener("visibilitychange", syncPlayback);
+    motionPreference.addEventListener("change", syncPlayback);
+
     return () => {
       document.removeEventListener("visibilitychange", syncPlayback);
+      motionPreference.removeEventListener("change", syncPlayback);
       player?.pause();
     };
   }, [syncPlayback]);
 
   const toggle = () => {
     const next = modeRef.current === "coast" ? "video" : "coast";
+    motionOverride.current = next === "video";
     modeRef.current = next;
     setMode(next);
     if (next === "video") syncPlayback();
