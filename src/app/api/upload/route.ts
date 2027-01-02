@@ -66,12 +66,27 @@ export async function DELETE(req: Request) {
   if (!(await isAuthed())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
-  const { id, kind } = (await req.json()) as { id?: string; kind?: Kind };
+  const payload = await req.json().catch(() => null) as
+    | { id?: unknown; kind?: unknown }
+    | null;
+  if (!payload || typeof payload !== "object") {
+    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
+  }
+
+  const { id, kind } = payload;
+  if (typeof kind !== "string" || !KINDS.includes(kind as Kind)) {
+    return NextResponse.json({ error: "Invalid upload kind" }, { status: 400 });
+  }
+  if (kind !== "resume" && (typeof id !== "string" || !id.trim())) {
+    return NextResponse.json({ error: "A file id is required" }, { status: 400 });
+  }
+
+  const validKind = kind as Kind;
   const content = await readContent();
 
   const removeFile = async (src?: string | null) => {
-    if (!src || !KINDS.includes(kind!) || !src.startsWith(`/uploads/${kind}/`)
-      || !/^[\w-][\w.-]*$/.test(src.slice(`/uploads/${kind}/`.length))) return;
+    if (!src || !src.startsWith(`/uploads/${validKind}/`)
+      || !/^[\w-][\w.-]*$/.test(src.slice(`/uploads/${validKind}/`.length))) return;
     const full = path.join(process.cwd(), "public", src);
     await fs.unlink(full).catch(() => undefined);
   };
